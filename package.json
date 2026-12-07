@@ -31,7 +31,7 @@
     "jsdom": "^31.0.1",
     "knip": "^6.49.0",
     "oxfmt": "^0.81.0",
-    "oxlint": "^1.95.0",
+    "oxlint": "^1.96.0",
     "typescript": "^7.0.2",
     "vite": "^8.4.1",
     "vite-plugin-singlefile": "^2.3.4",
