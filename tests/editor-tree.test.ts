@@ -1,7 +1,6 @@
 // tests/editor-tree.test.ts
 import { describe, it, expect } from "vitest";
 import {
-  createEditorNode,
   addChild,
   addSibling,
   deleteNode,
@@ -13,22 +12,13 @@ import {
 } from "../src/ui/editor-tree";
 import type { ConfigNode } from "../src/types";
 
-describe("createEditorNode", () => {
-  it("creates a leaf node with defaults", () => {
-    const node = createEditorNode();
-    expect(node.name).toBe("Segment");
-    expect(node.duration).toBe("1m");
-    expect(node.children).toBeUndefined();
-  });
-});
+const DEFAULT_NODE: ConfigNode = { name: "Segment", duration: "1m" };
 
 describe("addChild", () => {
   it("converts leaf to parent with one new child", () => {
     const leaf: ConfigNode = { name: "A", duration: "2m", mode: "soft", color: "#ff0000" };
     addChild(leaf);
-    expect(leaf.children).toHaveLength(1);
-    expect(leaf.children![0].name).toBe("Segment");
-    expect(leaf.children![0].duration).toBe("1m");
+    expect(leaf.children).toEqual([DEFAULT_NODE]);
     expect(leaf.duration).toBeUndefined();
     expect(leaf.mode).toBe("soft");
     expect(leaf.color).toBe("#ff0000");
@@ -38,7 +28,14 @@ describe("addChild", () => {
     const parent: ConfigNode = { name: "P", children: [{ name: "A", duration: "1m" }] };
     addChild(parent);
     expect(parent.children).toHaveLength(2);
-    expect(parent.children![1].name).toBe("Segment");
+    expect(parent.children![1]).toEqual(DEFAULT_NODE);
+  });
+
+  it("creates a distinct node on each call", () => {
+    const parent: ConfigNode = { name: "P", duration: "1m" };
+    addChild(parent);
+    addChild(parent);
+    expect(parent.children![0]).not.toBe(parent.children![1]);
   });
 });
 
@@ -53,7 +50,7 @@ describe("addSibling", () => {
     };
     addSibling(parent, 0);
     expect(parent.children).toHaveLength(3);
-    expect(parent.children![1].name).toBe("Segment");
+    expect(parent.children![1]).toEqual(DEFAULT_NODE);
     expect(parent.children![2].name).toBe("B");
   });
 });
