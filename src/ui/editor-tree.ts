@@ -5,7 +5,7 @@ import { formatTime } from "./display";
 
 export const MAX_DEPTH = 6;
 
-export function createEditorNode(): ConfigNode {
+function createEditorNode(): ConfigNode {
   return { name: "Segment", duration: "1m" };
 }
 
